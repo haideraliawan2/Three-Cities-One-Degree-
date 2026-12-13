@@ -44,4 +44,3 @@ The [i6 project address](https://i6.cims.nyu.edu/~ha2969/final/index.html) serve
 The Shanghai notes reflect on learning Chinese and meeting people. The New York times describe a suggested day and the Abu Dhabi letter looks forward to a future semester. Photographs illustrate the places and are credited to their sources. The digital passport records chapters read. It makes no claim that the reader has traveled to those cities.
 
 The project uses HTML, CSS, JavaScript and SVG. OpenAI Codex assisted with implementation and editing. The development log describes the changes.
-# Three-Cities-One-Degree-
