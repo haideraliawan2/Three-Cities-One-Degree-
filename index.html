@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1eb" />
+    <meta
+      name="description"
+      content="Three Cities One Degree. A personal journal through studying at NYU in Shanghai, New York, and an upcoming chapter in Abu Dhabi."
+    />
+    <title>Three Cities One Degree — A Personal NYU Journal</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/bodoni-moda-400-normal.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="assets/shanghai.jpg" as="image" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <script src="script.js?v=3" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#journey">Skip to the journal</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+
+    <!-- The masthead changes from white-on-photo to dark-on-paper as you scroll. -->
+    <header class="site-header over-cover">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="HA, back to the beginning"
+          >HA</a
+        >
+        <nav
+          class="city-navigation"
+          id="city-navigation"
+          aria-label="City chapters"
+        >
+          <a href="#shanghai" data-city="shanghai">Shanghai</a>
+          <a href="#new-york" data-city="new-york">New York</a>
+          <a href="#abu-dhabi" data-city="abu-dhabi">Abu Dhabi</a>
+        </nav>
+        <button
+          class="passport-button"
+          id="open-passport"
+          type="button"
+          aria-label="Open digital passport"
+        >
+          <svg viewBox="0 0 28 32" fill="none" aria-hidden="true">
+            <rect x="4" y="2" width="21" height="28" rx="2" />
+            <path d="M8 2v28m5-5h8" />
+            <circle cx="17" cy="13" r="5" />
+            <ellipse cx="17" cy="13" rx="2" ry="5" />
+            <path d="M12 13h10" /></svg
+          ><span class="passport-label">Passport</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-screen cover with three chapter links. -->
+      <section class="cover" id="top" aria-labelledby="cover-title">
+        <div class="cover-panels">
+          <a
+            class="cover-panel cover-shanghai"
+            href="#shanghai"
+            aria-label="Chapter 01, Shanghai"
+          >
+            <img
+              src="assets/shanghai.jpg"
+              alt="Shanghai's illuminated skyline reflected in the Huangpu River"
+              width="1600"
+              height="1066"
+              fetchpriority="high"
+            />
+            <span class="cover-city"
+              ><span class="cover-city-heading"
+                ><span class="cover-chapter-number mono">01</span
+                ><span class="cover-city-name">Shanghai</span></span
+              ><span class="cover-coordinates mono"
+                ><span>31.2304° N</span><span>121.4737° E</span></span
+              ></span
+            >
+          </a>
+          <a
+            class="cover-panel cover-new-york"
+            href="#new-york"
+            aria-label="Chapter 02, New York"
+          >
+            <img
+              src="assets/new-york.jpg"
+              alt="The Empire State Building above New York's skyline at sunset"
+              width="1600"
+              height="1067"
+              fetchpriority="high"
+            />
+            <span class="cover-city"
+              ><span class="cover-city-heading"
+                ><span class="cover-chapter-number mono">02</span
+                ><span class="cover-city-name">New York</span></span
+              ><span class="cover-coordinates mono"
+                ><span>40.7128° N</span><span>74.0060° W</span></span
+              ></span
+            >
+          </a>
+          <a
+            class="cover-panel cover-abu-dhabi"
+            href="#abu-dhabi"
+            aria-label="Chapter 03, Abu Dhabi"
+          >
+            <img
+              src="assets/abu-dhabi.jpg"
+              alt="The white domes of the Sheikh Zayed Grand Mosque in Abu Dhabi"
+              width="1600"
+              height="1066"
+              fetchpriority="high"
+            />
+            <span class="cover-city"
+              ><span class="cover-city-heading"
+                ><span class="cover-chapter-number mono">03</span
+                ><span class="cover-city-name">Abu Dhabi</span></span
+              ><span class="cover-coordinates mono"
+                ><span>24.4539° N</span><span>54.3773° E</span></span
+              ></span
+            >
+          </a>
+        </div>
+        <div class="cover-editorial">
+          <p class="cover-kicker mono">
+            SHANGHAI / NEW YORK / ABU DHABI
+          </p>
+          <h1 id="cover-title"><span>Three Cities</span><em>One Degree</em></h1>
+          <p class="cover-intro">
+            Shanghai, New York, and soon Abu Dhabi.<br />My education, beyond
+            the classroom.
+          </p>
+        </div>
+        <a class="cover-scroll mono" href="#journey"
+          ><span>SCROLL TO EXPLORE</span
+          ><span class="scroll-line" aria-hidden="true"></span
+        ></a>
+        <span class="cover-note mono">A STUDENT JOURNAL / HA</span>
+        <p class="cover-tap-hint mono">
+          Tap a city to expand. Tap again to explore.
+        </p>
+      </section>
+
+      <!-- The contents and opening note use a twelve-column CSS Grid. -->
+      <div class="contents shell" id="journey">
+        <p class="mono contents-label">
+          THE JOURNEY<br /><span>So far & still to come</span>
+        </p>
+        <a class="contents-city shanghai-ink" href="#shanghai"
+          ><span>Shanghai</span><small class="mono">NYU SHANGHAI</small></a
+        >
+        <a class="contents-city new-york-ink" href="#new-york"
+          ><span>New York</span><small class="mono">NYU NEW YORK</small></a
+        >
+        <a class="contents-city abu-dhabi-ink" href="#abu-dhabi"
+          ><span>Abu Dhabi</span
+          ><small class="mono">NYU ABU DHABI / SPRING 2027</small></a
+        >
+      </div>
+
+      <section class="opening-note shell" aria-labelledby="opening-title">
+        <p class="section-label mono">A NOTE<br />BEFORE WE BEGIN</p>
+        <div class="opening-copy reveal">
+          <h2 id="opening-title">
+            One university.<br /><em>A world to experience.</em>
+          </h2>
+          <div class="opening-body">
+            <p>
+              I’m a computer science student at NYU Shanghai. Ask me where I go
+              to university and the short answer is Shanghai. This fall,
+              though, my web design class meets near Washington Square
+              Park. In the spring, I’ll be in Abu Dhabi.
+            </p>
+            <p>
+              I made this journal for anyone trying to picture a semester away.
+              I’d start with a smaller question. What would you do with two
+              free hours between classes?
+            </p>
+          </div>
+          <p class="journal-line">It depends on the city.</p>
+        </div>
+      </section>
+
+      <section class="travel-route shell" aria-labelledby="route-title">
+        <p class="mono" id="route-title">THE JOURNEY BETWEEN THE CHAPTERS</p>
+        <div class="route-art">
+          <svg
+            class="route-svg"
+            viewBox="0 0 1000 220"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              id="travel-path"
+              d="M70 150 C220 -15 340 5 500 110 S760 220 930 65"
+            />
+            <g id="route-plane">
+              <path
+                d="M-15 0 -4 -3 0 -15 4 -15 4 -3 15 0 15 3 4 3 2 11 -2 11 -4 3 -15 3Z"
+              />
+            </g>
+            <circle cx="70" cy="150" r="5" />
+            <circle cx="500" cy="110" r="5" />
+            <circle cx="930" cy="65" r="5" />
+          </svg>
+        </div>
+        <ol class="route-stops">
+          <li class="shanghai-ink">
+            <span>Shanghai</span><small class="mono">WHERE IT BEGINS</small>
+          </li>
+          <li class="new-york-ink">
+            <span>New York</span
+            ><small class="mono">THE NEXT PERSPECTIVE</small>
+          </li>
+          <li class="abu-dhabi-ink">
+            <span>Abu Dhabi</span><small class="mono">STILL AHEAD</small>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Shanghai: a portrait photograph beside a journal entry and smaller cityscape. -->
+      <section
+        class="chapter chapter-shanghai"
+        id="shanghai"
+        data-chapter="shanghai"
+        aria-labelledby="shanghai-title"
+      >
+        <div class="chapter-heading shell reveal">
+          <p class="mono chapter-eyebrow">
+            THE BEGINNING<span>SHANGHAI, CHINA</span>
+          </p>
+          <div class="chapter-title-row">
+            <h2 id="shanghai-title">Shanghai.</h2>
+            <p class="chapter-deck">Where the story<br /><em>begins.</em></p>
+          </div>
+        </div>
+        <div class="shanghai-spread shell">
+          <figure class="shanghai-portrait reveal">
+            <button
+              class="photo-button"
+              type="button"
+              data-photo="3"
+              aria-label="View the Shanghai street photograph"
+            >
+              <img
+                src="assets/shanghai-street.jpg"
+                alt="A Shanghai street illuminated by neon signs on a rainy evening"
+                width="1066"
+                height="1600"
+                loading="lazy"
+              /><span class="photo-open mono"
+                >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+              >
+            </button>
+            <figcaption class="mono">
+              <span>AT STREET LEVEL</span><span>SHANGHAI / CHINA</span>
+            </figcaption>
+          </figure>
+          <div class="shanghai-side">
+            <div class="journal-entry reveal">
+              <p class="mono entry-label">FROM THE SHANGHAI CHAPTER</p>
+              <h3>
+                Before there were<br />three cities,<br /><em
+                  >there was Shanghai.</em
+                >
+              </h3>
+              <p>
+                I thought the hardest part of learning Chinese would be
+                remembering all the characters. Then I had to start a
+                conversation with someone I’d never met.
+              </p>
+              <p>
+                So I practiced with strangers. I could go over a sentence in
+                my head as many times as I wanted, but I could never rehearse
+                what the other person was going to say back.
+              </p>
+              <p class="journal-signoff">That was the fun part.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Unequal columns, image heights, and offsets create a second editorial spread. -->
+        <div class="shanghai-gallery shell">
+          <figure class="shanghai-skyline reveal">
+            <button
+              class="photo-button"
+              type="button"
+              data-photo="0"
+              aria-label="View the Shanghai skyline photograph"
+            >
+              <img
+                src="assets/shanghai.jpg"
+                alt="Shanghai's Pudong skyline glowing above the river after dark"
+                width="1600"
+                height="1066"
+                loading="lazy"
+              /><span class="photo-open mono"
+                >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+              >
+            </button>
+            <figcaption class="mono">
+              <span>THE CITY AFTER DARK</span><span lang="zh">上海</span>
+            </figcaption>
+          </figure>
+          <figure class="shanghai-daylight reveal">
+            <button
+              class="photo-button"
+              type="button"
+              data-photo="7"
+              aria-label="View the Shanghai daylight photograph"
+            >
+              <img
+                src="assets/shanghai-daylight.jpg"
+                alt="A quiet Shanghai street framed by red-brick buildings in daylight"
+                width="1200"
+                height="792"
+                loading="lazy"
+              />
+              <span class="photo-open mono"
+                >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+              >
+            </button>
+            <figcaption class="mono">
+              <span>ANOTHER SIDE OF THE CITY</span><span>SHANGHAI</span>
+            </figcaption>
+          </figure>
+          <div class="shanghai-gallery-note reveal">
+            <span class="mono">BETWEEN THE BIG MOMENTS</span>
+            <p>The city, in<br /><em>smaller details.</em></p>
+          </div>
+        </div>
+        <section
+          class="my-shanghai shell"
+          id="my-shanghai"
+          aria-labelledby="my-shanghai-title"
+        >
+          <div class="my-shanghai-heading reveal">
+            <p class="mono">FOUR PLACES / 上海</p>
+            <h3 id="my-shanghai-title">My <em>Shanghai.</em></h3>
+            <p>I learned Chinese in Shanghai, sometimes in class and sometimes by talking to complete strangers. These are four names I’d want you to know.</p>
+          </div>
+          <div class="place-grid">
+            <article class="place-entry place-the-bund reveal">
+              <button
+                class="photo-button"
+                type="button"
+                data-photo="0"
+                aria-label="View The Bund photograph"
+              >
+                <img
+                  src="assets/shanghai.jpg"
+                  alt="Shanghai’s illuminated skyline across the Huangpu River"
+                  width="1600"
+                  height="1066"
+                  loading="lazy"
+                />
+                <span class="photo-open mono"
+                  >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                >
+              </button>
+              <div class="place-heading">
+                <h4>The Bund</h4>
+                <span class="mono">SHANGHAI</span>
+              </div>
+              <p class="place-description">
+                When I was planning a December walk along the Bund, I wanted
+                to know if we could cross the bridge on foot and how late the
+                Christmas market stayed open. Looking at those lights across
+                the Huangpu, I can see why I wanted more time.
+              </p>
+              <span class="place-note-label mono">
+                <span lang="zh-Hans">外滩</span> / <span lang="zh-Latn">Wàitān</span>
+              </span>
+            </article>
+            <article class="place-entry place-xintiandi reveal">
+              <button
+                class="photo-button"
+                type="button"
+                data-photo="10"
+                aria-label="View Xintiandi photograph"
+              >
+                <img
+                  src="assets/xintiandi.jpg?v=3"
+                  alt="A man with three white dogs in Xintiandi, Shanghai"
+                  width="3000"
+                  height="2000"
+                  loading="lazy"
+                />
+                <span class="photo-open mono"
+                  >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                >
+              </button>
+              <div class="place-heading">
+                <h4>Xintiandi</h4>
+                <span class="mono">SHANGHAI</span>
+              </div>
+              <p class="place-description">
+                Xintiandi means “a new world.” That’s pretty close to how
+                Shanghai felt to me. I was learning Chinese and meeting people
+                I wouldn’t have known how to talk to a few months earlier.
+              </p>
+              <span class="place-note-label mono">
+                <span lang="zh-Hans">新天地</span> / <span lang="zh-Latn">Xīntiāndì</span>
+              </span>
+            </article>
+            <article class="place-entry place-anfu-road reveal">
+              <button
+                class="photo-button"
+                type="button"
+                data-photo="8"
+                aria-label="View Anfu Road photograph"
+              >
+                <img
+                  src="assets/anfu-road.jpg?v=3"
+                  alt="New leaves growing from a cut branch in the shade on Anfu Road"
+                  width="3000"
+                  height="1799"
+                  loading="lazy"
+                />
+                <span class="photo-open mono"
+                  >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                >
+              </button>
+              <div class="place-heading">
+                <h4>Anfu Road</h4>
+                <span class="mono">SHANGHAI</span>
+              </div>
+              <p class="place-description">
+                Of the three characters in 安福路, my favorite is the last one.
+                Once I learned that 路 means “road,” I could pick it out all
+                over Shanghai.
+              </p>
+              <span class="place-note-label mono">
+                <span lang="zh-Hans">安福路</span> / <span lang="zh-Latn">Ānfú Lù</span>
+              </span>
+            </article>
+            <article class="place-entry place-yu-garden reveal">
+              <button
+                class="photo-button"
+                type="button"
+                data-photo="9"
+                aria-label="View Yu Garden photograph"
+              >
+                <img
+                  src="assets/yu-garden.jpg"
+                  alt="Traditional pavilions and a pond at Yu Garden in Shanghai"
+                  width="1300"
+                  height="867"
+                  loading="lazy"
+                />
+                <span class="photo-open mono"
+                  >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                >
+              </button>
+              <div class="place-heading">
+                <h4>Yu Garden</h4>
+                <span class="mono">SHANGHAI</span>
+              </div>
+              <p class="place-description">
+                I put Yu Garden and the Bund on the same list when I was
+                planning a day out. I love that my idea of a beautiful view in
+                Shanghai can be a roof reflected in a pond or an entire
+                skyline across a river.
+              </p>
+              <span class="place-note-label mono">
+                <span lang="zh-Hans">豫园</span> / <span lang="zh-Latn">Yùyuán</span>
+              </span>
+            </article>
+          </div>
+        </section>
+        <div class="city-postcard shell">
+          <p class="mono postcard-intro">A POSTCARD FROM SHANGHAI</p>
+          <button
+            class="flip-postcard"
+            type="button"
+            aria-pressed="false"
+            aria-label="Read Shanghai postcard reflection"
+            data-postcard="shanghai"
+          >
+            <span class="postcard-inner">
+              <span class="postcard-front" aria-hidden="false"
+                ><img
+                  src="assets/shanghai.jpg"
+                  alt="The Shanghai skyline reflected in the river"
+                  width="1600"
+                  height="1066"
+                  loading="lazy"
+                /><span class="postcard-front-name">Shanghai</span
+                ><span class="postcard-prompt mono"
+                  >TAP TO TURN OVER</span
+                ></span
+              >
+              <span class="postcard-back" aria-hidden="true"
+                ><span class="postcard-writing"
+                  ><span class="mono">FROM SHANGHAI</span
+                  ><span class="postcard-reflection" id="reflection-shanghai"
+                    >I’d practice Chinese with complete strangers. The best part was when I forgot I was practicing and just kept talking.</span></span
+                ><span class="postcard-address" aria-hidden="true"
+                  ><span class="postcard-postage">NYU</span><span></span
+                  ><span></span><span></span></span
+              ></span>
+            </span>
+          </button>
+        </div>
+        <div class="chapter-end shell">
+          <span class="mono">THE JOURNEY CONTINUES</span
+          ><a class="editorial-link" href="#new-york">Next, New York.</a>
+        </div>
+      </section>
+
+      <div class="in-transit shell reveal">
+        <span class="mono">A THOUGHT IN TRANSIT</span>
+        <p>Same degree.<br /><em>Different coordinates.</em></p>
+        <span class="transit-line" aria-hidden="true"></span>
+      </div>
+
+      <!-- New York: a cinematic full-width opener followed by an offset photo spread. -->
+      <section
+        class="chapter chapter-new-york"
+        id="new-york"
+        data-chapter="new-york"
+        aria-labelledby="new-york-title"
+      >
+        <div class="new-york-scene">
+          <img
+            class="scene-image"
+            src="assets/new-york.jpg"
+            alt="A wide view of Manhattan and the Empire State Building in evening light"
+            width="1600"
+            height="1067"
+            loading="lazy"
+          />
+          <div class="scene-shade" aria-hidden="true"></div>
+          <div class="scene-copy shell">
+            <p class="mono">A DIFFERENT PERSPECTIVE / UNITED STATES</p>
+            <h2 id="new-york-title">New<br /><em>York.</em></h2>
+            <p class="ny-subtitle">Where ideas start.</p>
+          </div>
+        </div>
+        <div class="new-york-spread shell">
+          <figure class="square-portrait reveal">
+            <button
+              class="photo-button"
+              type="button"
+              data-photo="4"
+              aria-label="View the Washington Square Arch photograph"
+            >
+              <img
+                src="assets/washington-square.jpg"
+                alt="Washington Square Arch framed by New York buildings and a blue sky"
+                width="1066"
+                height="1600"
+                loading="lazy"
+              /><span class="photo-open mono"
+                >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+              >
+            </button>
+            <figcaption class="mono">
+              <span>WASHINGTON SQUARE</span><span>NEW YORK</span>
+            </figcaption>
+          </figure>
+          <div class="new-york-side">
+            <div class="journal-entry reveal">
+              <p class="mono entry-label">FROM THE NEW YORK CHAPTER</p>
+              <h3>A city<br /><em>in motion.</em></h3>
+              <p>
+                New York felt full of opportunities. I spent part of my
+                semester brainstorming startups, and I kept coming back to
+                one question. What would I actually use as a student?
+              </p>
+              <p>
+                Take studying away. I could look up a campus and find a
+                hundred pictures of it. What I wanted to know was what a
+                regular day between classes might feel like.
+              </p>
+            </div>
+            <div class="new-york-detail">
+              <p class="journal-signoff reveal">
+                What would<br />I build first?
+              </p>
+              <figure class="street-detail reveal">
+                <button
+                  class="photo-button"
+                  type="button"
+                  data-photo="5"
+                  aria-label="View the New York street photograph"
+                >
+                  <img
+                    src="assets/new-york-street.jpg"
+                    alt="A yellow taxi passing through a New York street lined with tall buildings"
+                    width="1066"
+                    height="1600"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <figcaption class="mono">LIFE BETWEEN THE BUILDINGS</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <section class="day-timeline shell" aria-labelledby="day-title">
+          <div class="day-heading reveal">
+            <p class="mono">FALL 2026 / A CLASS DAY</p>
+            <h3 id="day-title">A day<br /><em>in New York.</em></h3>
+            <p>How I’d spend a class day in New York. Pick a time to follow along.</p>
+          </div>
+          <div class="day-layout">
+            <div
+              class="day-times"
+              role="group"
+              aria-label="Choose a time in the New York itinerary"
+            >
+              <button
+                class="day-step"
+                type="button"
+                data-day-step="0"
+                aria-controls="day-panel-0"
+                aria-pressed="true"
+              >
+                <time class="mono" datetime="08:00">08:00</time
+                ><span>Wake up</span>
+              </button>
+              <button
+                class="day-step"
+                type="button"
+                data-day-step="1"
+                aria-controls="day-panel-1"
+                aria-pressed="false"
+              >
+                <time class="mono" datetime="10:00">10:00</time
+                ><span>Off to class</span>
+              </button>
+              <button
+                class="day-step"
+                type="button"
+                data-day-step="2"
+                aria-controls="day-panel-2"
+                aria-pressed="false"
+              >
+                <time class="mono" datetime="13:00">13:00</time
+                ><span>Lunch in the park</span>
+              </button>
+              <button
+                class="day-step"
+                type="button"
+                data-day-step="3"
+                aria-controls="day-panel-3"
+                aria-pressed="false"
+              >
+                <time class="mono" datetime="17:00">17:00</time
+                ><span>Startup ideas</span>
+              </button>
+              <button
+                class="day-step"
+                type="button"
+                data-day-step="4"
+                aria-controls="day-panel-4"
+                aria-pressed="false"
+              >
+                <time class="mono" datetime="21:00">21:00</time
+                ><span>Back to my laptop</span>
+              </button>
+            </div>
+            <div class="day-panels" aria-live="polite" aria-atomic="true">
+              <article class="day-panel" id="day-panel-0">
+                <button
+                  class="photo-button day-photo"
+                  type="button"
+                  data-photo="4"
+                  aria-label="View the photograph for 08:00"
+                >
+                  <img
+                    src="assets/washington-square.jpg"
+                    alt="Washington Square Arch in daylight"
+                    width="1066"
+                    height="1600"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <div class="day-caption" tabindex="0">
+                  <p class="mono">08:00 / MORNING</p>
+                  <h4>Wake up</h4>
+                  <p>
+                    I’d wake up at eight and check how much time I had before
+                    class. With two hours to spare, I’d take the longer way
+                    through Washington Square Park.
+                  </p>
+                </div>
+              </article>
+              <article class="day-panel" id="day-panel-1" hidden>
+                <button
+                  class="photo-button day-photo"
+                  type="button"
+                  data-photo="4"
+                  aria-label="View the photograph for 10:00"
+                >
+                  <img
+                    src="assets/washington-square.jpg"
+                    alt="Washington Square Arch framed by New York buildings"
+                    width="1066"
+                    height="1600"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <div class="day-caption" tabindex="0">
+                  <p class="mono">10:00 / WASHINGTON PLACE</p>
+                  <h4>Off to class</h4>
+                  <p>
+                    I’d head to the Silver Center for class. In web design, I
+                    learned to shrink my browser window and watch what
+                    happened to the page.
+                  </p>
+                </div>
+              </article>
+              <article class="day-panel" id="day-panel-2" hidden>
+                <button
+                  class="photo-button day-photo"
+                  type="button"
+                  data-photo="5"
+                  aria-label="View the photograph for 13:00"
+                >
+                  <img
+                    src="assets/new-york-street.jpg"
+                    alt="A yellow taxi passing along a New York street"
+                    width="1066"
+                    height="1600"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <div class="day-caption" tabindex="0">
+                  <p class="mono">13:00 / LUNCH BREAK</p>
+                  <h4>Lunch in the park</h4>
+                  <p>
+                    I’d take lunch to a bench in the park. An hour away from
+                    my screen sounds pretty good after a morning spent
+                    thinking about pixels.
+                  </p>
+                </div>
+              </article>
+              <article class="day-panel" id="day-panel-3" hidden>
+                <button
+                  class="photo-button day-photo"
+                  type="button"
+                  data-photo="1"
+                  aria-label="View the photograph for 17:00"
+                >
+                  <img
+                    src="assets/new-york.jpg"
+                    alt="Manhattan skyline in warm evening light"
+                    width="1600"
+                    height="1067"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <div class="day-caption" tabindex="0">
+                  <p class="mono">17:00 / AFTER CLASS</p>
+                  <h4>Startup ideas</h4>
+                  <p>
+                    I’d use the break after class to brainstorm startup ideas.
+                    My first question for another student would be, “What took
+                    way too long to do today?”
+                  </p>
+                </div>
+              </article>
+              <article class="day-panel" id="day-panel-4" hidden>
+                <button
+                  class="photo-button day-photo"
+                  type="button"
+                  data-photo="11"
+                  aria-label="View the photograph for 21:00"
+                >
+                  <img
+                    src="assets/new-york-night.jpg"
+                    alt="Yellow taxis beneath illuminated signs in Times Square at night"
+                    width="3000"
+                    height="4500"
+                    loading="lazy"
+                  /><span class="photo-open mono"
+                    >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+                  >
+                </button>
+                <div class="day-caption" tabindex="0">
+                  <p class="mono">21:00 / NEW YORK AT NIGHT</p>
+                  <h4>Back to my laptop</h4>
+                  <p>
+                    I’d open this site on my phone and try it with one thumb.
+                    If I couldn’t tap Shanghai without hitting the menu, I had
+                    more work to do.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <div class="city-postcard shell">
+          <p class="mono postcard-intro">A POSTCARD FROM NEW YORK</p>
+          <button
+            class="flip-postcard"
+            type="button"
+            aria-pressed="false"
+            aria-label="Read New York postcard reflection"
+            data-postcard="new-york"
+          >
+            <span class="postcard-inner">
+              <span class="postcard-front" aria-hidden="false"
+                ><img
+                  src="assets/new-york-street.jpg"
+                  alt="A yellow taxi in a New York street"
+                  width="1066"
+                  height="1600"
+                  loading="lazy"
+                /><span class="postcard-front-name">New York</span
+                ><span class="postcard-prompt mono"
+                  >TAP TO TURN OVER</span
+                ></span
+              >
+              <span class="postcard-back" aria-hidden="true"
+                ><span class="postcard-writing"
+                  ><span class="mono">FALL 2026 / NEW YORK</span
+                  ><span class="postcard-reflection" id="reflection-new-york"
+                    >I came to New York looking for opportunities. Somewhere between classes and brainstorming startups, I started asking what I could build myself.</span></span
+                ><span class="postcard-address" aria-hidden="true"
+                  ><span class="postcard-postage">NYU</span><span></span
+                  ><span></span><span></span></span
+              ></span>
+            </span>
+          </button>
+        </div>
+        <div class="chapter-end shell">
+          <span class="mono">STILL MORE TO THE STORY</span
+          ><a class="editorial-link" href="#abu-dhabi"
+            >Looking ahead to Abu Dhabi.</a
+          >
+        </div>
+      </section>
+
+      <section class="editorial-pause" aria-labelledby="pause-title">
+        <div class="shell">
+          <span class="mono reveal">WHAT CONNECTS THE CHAPTERS</span>
+          <h2 class="reveal" id="pause-title">
+            The world is part<br />of the <em>curriculum.</em>
+          </h2>
+          <p class="reveal">
+            Three cities. Three perspectives.<br />One evolving story.
+          </p>
+        </div>
+      </section>
+
+      <!-- Abu Dhabi: open horizons and a chapter that is explicitly still ahead. -->
+      <section
+        class="chapter chapter-abu-dhabi"
+        id="abu-dhabi"
+        data-chapter="abu-dhabi"
+        aria-labelledby="abu-dhabi-title"
+      >
+        <div class="chapter-heading shell reveal">
+          <p class="mono chapter-eyebrow">
+            STILL TO COME<span>ABU DHABI, UAE</span>
+          </p>
+          <div class="chapter-title-row">
+            <h2 id="abu-dhabi-title">Abu Dhabi.</h2>
+            <p class="chapter-deck">The next<br /><em>chapter.</em></p>
+          </div>
+        </div>
+        <figure class="desert-panorama reveal">
+          <button
+            class="photo-button"
+            type="button"
+            data-photo="6"
+            aria-label="View the Abu Dhabi desert photograph"
+          >
+            <img
+              src="assets/desert.jpg"
+              alt="Sweeping sand dunes in the Abu Dhabi desert under a clear blue sky"
+              width="1600"
+              height="1068"
+              loading="lazy"
+            /><span class="photo-open mono"
+              >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+            >
+          </button>
+          <figcaption class="shell mono">
+            <span>A DIFFERENT HORIZON</span
+            ><span>ABU DHABI / UNITED ARAB EMIRATES</span>
+          </figcaption>
+        </figure>
+        <div class="abu-dhabi-spread shell">
+          <div class="future-entry journal-entry reveal">
+            <p class="mono entry-label">NYU ABU DHABI / SPRING 2027</p>
+            <h3>The next<br /><em>chapter.</em></h3>
+            <p>
+              In spring 2027 I’ll study at NYU Abu Dhabi. I already know I’d
+              like to see the Sheikh Zayed Grand Mosque. The part I can’t plan
+              yet is who I’ll go with.
+            </p>
+            <p>
+              For my first two free hours, I’d like to ask someone who’s been
+              there a while to show me one place they love near campus. They
+              get to pick. I’ll bring the coffee.
+            </p>
+            <p class="journal-signoff">
+              Where would you take me?
+            </p>
+            <span class="mono future-status"
+              >SAADIYAT ISLAND / SPRING 2027</span
+            >
+          </div>
+          <figure class="mosque-portrait reveal">
+            <button
+              class="photo-button"
+              type="button"
+              data-photo="2"
+              aria-label="View the Abu Dhabi mosque photograph"
+            >
+              <img
+                src="assets/abu-dhabi.jpg"
+                alt="White domes and delicate arches at the Sheikh Zayed Grand Mosque in Abu Dhabi"
+                width="1600"
+                height="1066"
+                loading="lazy"
+              /><span class="photo-open mono"
+                >VIEW PHOTOGRAPH <span aria-hidden="true">+</span></span
+              >
+            </button>
+            <figcaption class="mono">
+              <span>SHEIKH ZAYED GRAND MOSQUE</span
+              ><span lang="ar" dir="rtl">أبو ظبي</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <section
+          class="future-letter shell"
+          aria-labelledby="future-letter-title"
+        >
+          <p class="mono">SEALED FOR A NEW BEGINNING / SPRING 2027</p>
+          <h3 id="future-letter-title">
+            A letter to<br /><em>my future self.</em>
+          </h3>
+          <div class="letter-stage">
+            <article
+              class="letter-paper"
+              tabindex="0"
+              id="future-letter-content"
+              aria-hidden="true"
+              inert
+            >
+              <button
+                class="letter-close"
+                type="button"
+                aria-label="Close the open letter"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+              <p class="mono">ABU DHABI / SPRING 2027</p>
+              <h4>Dear future me,</h4>
+              <p>
+                Right now I’m excited to get to Abu Dhabi and learn about
+                Emirati culture. By the time you read this, what’s the first
+                thing you’ll want to tell me about?
+              </p>
+              <p>
+                I hope you’ve tried a dish you’d never heard of before.
+                Who introduced you to it? I still think about how much
+                Chinese I learned just by talking to strangers in Shanghai.
+                Try saying hello in Arabic, even if that’s all you know.
+              </p>
+              <p>
+                Write back and tell me who you met.
+              </p>
+              <p class="letter-signature">Until then,<br /><em>HA</em></p>
+            </article>
+            <button
+              class="envelope-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="future-letter-content"
+              aria-label="Open letter to my future self"
+            >
+              <span class="envelope-back" aria-hidden="true"></span
+              ><span class="envelope-flap" aria-hidden="true"></span
+              ><span class="envelope-pocket" aria-hidden="true"></span
+              ><span class="envelope-seal" aria-hidden="true">HA</span
+              ><span class="envelope-action mono">Open the letter</span>
+            </button>
+          </div>
+        </section>
+        <div class="city-postcard shell">
+          <p class="mono postcard-intro">A POSTCARD FROM ABU DHABI</p>
+          <button
+            class="flip-postcard"
+            type="button"
+            aria-pressed="false"
+            aria-label="Read Abu Dhabi postcard reflection"
+            data-postcard="abu-dhabi"
+          >
+            <span class="postcard-inner">
+              <span class="postcard-front" aria-hidden="false"
+                ><img
+                  src="assets/desert.jpg"
+                  alt="Peaceful desert dunes in Abu Dhabi"
+                  width="1600"
+                  height="1068"
+                  loading="lazy"
+                /><span class="postcard-front-name">Abu Dhabi</span
+                ><span class="postcard-prompt mono"
+                  >TAP TO TURN OVER</span
+                ></span
+              >
+              <span class="postcard-back" aria-hidden="true"
+                ><span class="postcard-writing"
+                  ><span class="mono">LOOKING AHEAD / SPRING 2027</span
+                  ><span class="postcard-reflection" id="reflection-abu-dhabi"
+                    >Ask me in May which place I kept going back to. I wonder if it’s even on my list yet.</span></span
+                ><span class="postcard-address" aria-hidden="true"
+                  ><span class="postcard-postage">NYU</span><span></span
+                  ><span></span><span></span></span
+              ></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="closing shell" aria-labelledby="closing-title">
+        <h2 id="closing-title">Three cities.<br /><em>One degree.</em></h2>
+        <p class="closing-reflection">
+          And somewhere along the way,<br />a different version of myself.
+        </p>
+        <div class="closing-bottom">
+          <p class="closing-author mono">Three Cities, One Degree</p>
+          <a class="editorial-link" href="#top">Back to top.</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top">Three Cities <em>One Degree.</em></a
+        ><button class="credits-button mono" type="button" id="open-credits">
+          PHOTOGRAPHY CREDITS
+        </button>
+      </div>
+      <div class="footer-bottom mono">
+        <p>A PERSONAL STUDENT PROJECT.<br />NOT AN OFFICIAL NYU WEBSITE.</p>
+        <p>
+          <span class="shanghai-ink">SHANGHAI</span> /
+          <span class="new-york-ink">NEW YORK</span> /
+          <span class="abu-dhabi-ink">ABU DHABI</span>
+        </p>
+      </div>
+      <p class="photo-note">
+        Photography from Unsplash. Open the credits for the original images and
+        photographers.
+      </p>
+    </footer>
+
+    <!-- Native dialogs supply keyboard focus trapping and Escape-to-close behavior. -->
+    <dialog
+      class="photo-dialog"
+      id="photo-dialog"
+      aria-labelledby="photo-dialog-title"
+    >
+      <div class="dialog-top">
+        <h2 id="photo-dialog-title">Shanghai</h2>
+        <button
+          class="close-dialog"
+          type="button"
+          data-close-dialog
+          aria-label="Close photograph"
+        >
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <img
+        id="lightbox-image"
+        src="assets/shanghai.jpg"
+        alt="Shanghai skyline"
+        width="1600"
+        height="1066"
+      />
+      <div class="lightbox-bottom">
+        <div class="lightbox-caption-block">
+          <p id="lightbox-caption">
+            Shanghai after dark, across the Huangpu River.
+          </p>
+          <p id="lightbox-credit">Shanghai skyline / Unsplash</p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" id="previous-photo">Previous</button
+          ><span class="mono" id="photo-count" aria-live="polite">1 / 12</span
+          ><button type="button" id="next-photo">Next</button>
+        </div>
+      </div>
+      <a
+        id="lightbox-source"
+        class="editorial-link"
+        href="https://unsplash.com/photos/kwnOU2zl8y0"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Original photograph</a
+      >
+    </dialog>
+    <dialog
+      class="credits-dialog"
+      id="credits-dialog"
+      aria-labelledby="credits-title"
+    >
+      <div class="dialog-top">
+        <h2 id="credits-title">Behind the photographs.</h2>
+        <button
+          class="close-dialog"
+          type="button"
+          data-close-dialog
+          aria-label="Close photography credits"
+        >
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p>
+        These photographs illustrate the three cities. Each link leads to the
+        original photographer’s page on Unsplash.
+      </p>
+      <ul>
+        <li>
+          <strong>Shanghai skyline</strong
+          ><a
+            href="https://unsplash.com/photos/kwnOU2zl8y0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Shanghai street / David Cain</strong
+          ><a
+            href="https://unsplash.com/photos/QVfqbaLow4M"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Shanghai in daylight</strong
+          ><a
+            href="https://unsplash.com/photos/w0a1QM03mdw"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Manhattan skyline</strong
+          ><a
+            href="https://unsplash.com/photos/XS2HgqM7VmU"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Washington Square / Josiah Gibbs</strong
+          ><a
+            href="https://unsplash.com/photos/A0wCnf9bVzU"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>New York street / Y M</strong
+          ><a
+            href="https://unsplash.com/photos/jW310-nIQqo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Grand Mosque / Nick Fewings</strong
+          ><a
+            href="https://unsplash.com/photos/sfMW7-4NI-o"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Abu Dhabi dunes / Daniel Olah</strong
+          ><a
+            href="https://unsplash.com/photos/_2d__opfZFM"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Anfu Road / Declan Sun</strong
+          ><a
+            href="https://unsplash.com/photos/BnkM1cK2pv8"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Yu Garden</strong
+          ><a
+            href="https://unsplash.com/photos/rvXkYDk-lYs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sofia Romero / Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>Xintiandi / Pier Francesco Grizi</strong
+          ><a
+            href="https://unsplash.com/photos/GhVFj7wpTqk"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+        <li>
+          <strong>New York at night / Shomitro Kumar Ghosh</strong
+          ><a
+            href="https://unsplash.com/photos/meOYyuCkbZ4"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on Unsplash</a
+          >
+        </li>
+      </ul>
+      <p class="credits-footnote">
+        All twelve photographs are from Unsplash.
+      </p>
+    </dialog>
+
+    <dialog
+      class="passport-dialog"
+      id="passport-dialog"
+      aria-labelledby="passport-title"
+    >
+      <div class="dialog-top">
+        <h2 id="passport-title">My university passport.</h2>
+        <button
+          class="close-dialog"
+          type="button"
+          data-close-dialog
+          aria-label="Close digital passport"
+        >
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <p class="passport-explanation">
+        One degree, three city chapters. Each stamp marks a section you’ve
+        explored on this page.
+      </p>
+      <p class="mono passport-progress" aria-live="polite">
+        0 OF 3 STAMPS COLLECTED
+      </p>
+      <div class="passport-stamps">
+        <div class="passport-entry">
+          <a
+            class="passport-stamp stamp-shanghai"
+            href="#shanghai"
+            data-stamp="shanghai"
+            aria-label="Explore Shanghai chapter"
+            ><span class="mono">NYU SHANGHAI</span><strong>Shanghai</strong
+            ><span class="mono">CHAPTER 01</span
+            ><span class="stamp-country mono">CHINA</span></a
+          >
+          <p class="stamp-status" data-stamp-status="shanghai">
+            Not explored yet
+          </p>
+        </div>
+        <div class="passport-entry">
+          <a
+            class="passport-stamp stamp-new-york"
+            href="#new-york"
+            data-stamp="new-york"
+            aria-label="Explore New York chapter"
+            ><span class="mono">NYU NEW YORK</span><strong>New York</strong
+            ><span class="mono">CHAPTER 02</span
+            ><span class="stamp-country mono">UNITED STATES</span></a
+          >
+          <p class="stamp-status" data-stamp-status="new-york">
+            Not explored yet
+          </p>
+        </div>
+        <div class="passport-entry">
+          <a
+            class="passport-stamp stamp-abu-dhabi"
+            href="#abu-dhabi"
+            data-stamp="abu-dhabi"
+            aria-label="Explore Abu Dhabi chapter"
+            ><span class="mono">NYU ABU DHABI</span><strong>Abu Dhabi</strong
+            ><span class="mono">CHAPTER 03</span
+            ><span class="stamp-country mono">UAE / SPRING 2027</span></a
+          >
+          <p class="stamp-status" data-stamp-status="abu-dhabi">
+            Not explored yet
+          </p>
+        </div>
+      </div>
+      <p class="passport-storage-note">
+        Your stamps are saved in this browser. Abu Dhabi is an upcoming trip;
+        its stamp records exploring the chapter.
+      </p>
+    </dialog>
+  </body>
+</html>

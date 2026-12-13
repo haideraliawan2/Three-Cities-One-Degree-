@@ -1,0 +1,3188 @@
+/* 1. Shared palette and typography. City colors are inherited by each chapter. */
+:root {
+  --paper: #f4f1eb;
+  --ink: #211f1d;
+  --muted: #68635e;
+  --line: #d5cfc6;
+  --shanghai: #742b3a;
+  --new-york: #182e43;
+  --abu-dhabi: #a65e43;
+  --city-color: var(--ink);
+  --display: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --header-height: 82px;
+  --page-progress: 0%;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+body.modal-open {
+  overflow: hidden;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--city-color);
+  outline-offset: 6px;
+}
+.over-cover a:focus-visible,
+.over-cover button:focus-visible,
+.cover a:focus-visible {
+  outline-color: white;
+}
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+em {
+  font-family: var(--display);
+  font-weight: 400;
+}
+::selection {
+  color: var(--paper);
+  background: var(--shanghai);
+}
+.shell {
+  width: min(1280px, calc(100% - 128px));
+  margin-inline: auto;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.7;
+}
+.shanghai-ink {
+  color: var(--shanghai);
+}
+.new-york-ink {
+  color: var(--new-york);
+}
+.abu-dhabi-ink {
+  color: var(--abu-dhabi);
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 15px;
+  transform: translateY(-160%);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 20px;
+}
+.skip-link:focus {
+  transform: none;
+}
+.reading-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: var(--page-progress);
+  background: var(--city-color);
+}
+
+/* 2. Masthead. Flexbox aligns the wordmark, edition note, and chapter links. */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  color: var(--paper);
+  border-bottom: 1px solid #ffffff30;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.js .site-header {
+  position: fixed;
+}
+.site-header:not(.over-cover) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.header-inner {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1600px;
+  padding-inline: 48px;
+  margin: auto;
+}
+.brand {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.city-navigation {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.city-navigation a {
+  position: relative;
+  font-size: 0.875rem;
+  padding-block: 8px;
+}
+.city-navigation a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+.city-navigation a:hover::after,
+.city-navigation a.active::after {
+  transform: scaleX(1);
+}
+.site-header:not(.over-cover) [data-city="shanghai"].active {
+  color: var(--shanghai);
+}
+.site-header:not(.over-cover) [data-city="new-york"].active {
+  color: var(--new-york);
+}
+.site-header:not(.over-cover) [data-city="abu-dhabi"].active {
+  color: var(--abu-dhabi);
+}
+
+/* 3. Full-screen cover. The three photographs stay side by side on phones too. */
+.cover {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 640px;
+  color: var(--paper);
+  background: #292323;
+  overflow: hidden;
+}
+.cover-panels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  transition: grid-template-columns 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* A hovered city takes 60% of the cover; its neighbors share the other 40%.
+   Hover behavior is limited to precise pointers, so taps still open chapters. */
+@media (hover: hover) and (pointer: fine) and (min-width: 621px) {
+  .cover-panels:has(.cover-shanghai:hover) {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.6fr) minmax(0, 0.6fr);
+  }
+  .cover-panels:has(.cover-new-york:hover) {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.8fr) minmax(0, 0.6fr);
+  }
+  .cover-panels:has(.cover-abu-dhabi:hover) {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.6fr) minmax(0, 1.8fr);
+  }
+}
+.cover-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.cover-panel:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -8px;
+}
+.cover-panel + .cover-panel {
+  border-left: 1px solid #ffffff36;
+}
+.cover-panel > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-shanghai > img {
+  object-position: 47% center;
+}
+.cover-new-york > img {
+  object-position: 50% center;
+}
+.cover-abu-dhabi > img {
+  object-position: 42% center;
+}
+.cover-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #100d14a8 0%,
+    #15101845 28%,
+    #15101562 55%,
+    #100c15b8 100%
+  );
+  pointer-events: none;
+}
+.cover-editorial {
+  position: absolute;
+  z-index: 2;
+  top: 48%;
+  left: 24px;
+  right: 24px;
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+.cover-kicker {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 29px;
+}
+.cover h1 {
+  font-size: clamp(7rem, 13.8vw, 14rem);
+  line-height: 0.97;
+  letter-spacing: -0.055em;
+  text-shadow: 0 3px 35px #00000012;
+}
+.cover h1 > span,
+.cover h1 > em {
+  display: block;
+}
+.cover h1 > em {
+  padding-right: 0.09em;
+  margin-top: 2px;
+}
+.cover-intro {
+  margin-top: 36px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.cover-city {
+  position: absolute;
+  z-index: 3;
+  left: 45px;
+  right: 25px;
+  bottom: 61px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cover-city-name {
+  font-family: var(--display);
+  font-size: clamp(1.125rem, 8cqw, 2.55rem);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+.cover-city-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cover-chapter-number {
+  opacity: 0.75;
+}
+.cover-coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-top: 10px;
+}
+.cover-coordinates > span {
+  white-space: nowrap;
+}
+.cover-city .mono {
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+}
+.cover-scroll {
+  position: absolute;
+  z-index: 3;
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+}
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 26px;
+  background: #ffffff80;
+  position: relative;
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 3px;
+  height: 7px;
+  border-radius: 3px;
+  background: var(--paper);
+  animation: scroll-cue 2.8s ease-in-out infinite;
+}
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+}
+.cover-note {
+  position: absolute;
+  bottom: 20px;
+  right: 37px;
+  z-index: 3;
+  font-size: 0.5625rem;
+  opacity: 0.65;
+}
+
+/* 4. Contents and the editor's note. Grid gives the page a magazine structure. */
+.contents {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  padding-block: 34px 36px;
+  border-bottom: 1px solid var(--line);
+}
+.contents-label {
+  padding-top: 4px;
+  font-size: 0.6875rem;
+}
+.contents-label > span {
+  display: inline-block;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+.contents-city {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.contents-city > span {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.contents-city > small {
+  font-size: 0.625rem;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.contents-city:hover > span {
+  font-style: italic;
+}
+.opening-note {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 115px;
+  padding-bottom: 125px;
+}
+.section-label {
+  grid-column: 1 / 4;
+  color: var(--muted);
+  padding-top: 16px;
+}
+.opening-copy {
+  grid-column: 4 / -1;
+}
+.opening-copy h2 {
+  font-size: clamp(2.8rem, 4.4vw, 4.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.opening-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 37px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.journal-line {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.65rem;
+  line-height: 1.5;
+  margin-top: 30px;
+}
+
+/* 5. Shared chapter details. Each city inherits its own ink color. */
+.chapter-shanghai {
+  --city-color: var(--shanghai);
+}
+.chapter-new-york {
+  --city-color: var(--new-york);
+}
+.chapter-abu-dhabi {
+  --city-color: var(--abu-dhabi);
+}
+.chapter {
+  scroll-margin-top: 24px;
+}
+.chapter-heading {
+  padding-top: 28px;
+  border-top: 1px solid var(--city-color);
+  color: var(--city-color);
+}
+.chapter-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.chapter-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  padding-block: 25px 47px;
+}
+.chapter-title-row h2 {
+  font-size: clamp(5rem, 10.2vw, 10rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+.chapter-deck {
+  font-family: var(--display);
+  font-size: 1.65rem;
+  line-height: 1.25;
+  padding-bottom: 11px;
+  padding-right: 8px;
+}
+.photo-button {
+  display: block;
+  position: relative;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #dfd8ce;
+}
+.photo-button img {
+  height: 100%;
+  width: 100%;
+  transition: transform 0.65s ease;
+}
+.photo-button:hover img {
+  transform: scale(1.025);
+}
+.photo-open {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: white;
+  background: #17151385;
+  padding: 7px 11px;
+  font-size: 0.625rem;
+  letter-spacing: 0.03em;
+}
+.photo-open > span {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 0.625rem !important;
+}
+figcaption [lang="zh"],
+figcaption [lang="ar"] {
+  font-size: 1rem;
+}
+.journal-entry {
+  color: var(--city-color);
+}
+.entry-label {
+  font-size: 0.6875rem;
+  margin-bottom: 25px;
+}
+.journal-entry h3 {
+  font-size: clamp(2.4rem, 3vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+}
+.journal-entry > p:not(.entry-label):not(.journal-signoff) {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.journal-entry > p + p {
+  margin-top: 19px;
+}
+.journal-signoff {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.65rem;
+  line-height: 1.35;
+  color: var(--city-color);
+}
+.journal-entry .journal-signoff {
+  margin-top: 27px;
+}
+.chapter-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 50px;
+  padding-bottom: 28px;
+}
+.chapter-end > span {
+  color: var(--muted);
+}
+.editorial-link {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: var(--city-color);
+  line-height: 1.7;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+}
+.editorial-link:hover {
+  opacity: 0.7;
+}
+
+/* 6. Shanghai's asymmetrical portrait-and-journal spread. */
+.shanghai-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.shanghai-portrait {
+  grid-column: 1 / 8;
+}
+.shanghai-portrait .photo-button {
+  height: 640px;
+}
+.shanghai-portrait img {
+  object-position: 51% center;
+}
+.shanghai-side {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 35px;
+  padding-top: 0;
+}
+.shanghai-skyline .photo-button {
+  height: 260px;
+}
+.in-transit {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-block: 95px;
+}
+.in-transit > .mono {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+.in-transit p {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 3.5vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.transit-line {
+  height: 1px;
+  background: var(--line);
+}
+
+/* 7. New York's full-bleed photograph and offset secondary images. */
+.new-york-scene {
+  position: relative;
+  height: 790px;
+  color: var(--paper);
+  background: var(--new-york);
+  overflow: hidden;
+}
+.scene-image {
+  height: 100%;
+  width: 100%;
+  object-position: center 58%;
+}
+.scene-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #081725a6, #0a17272b 67%),
+    linear-gradient(0deg, #08172566, transparent 50%);
+}
+.scene-copy {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 37px;
+  display: flex;
+  flex-direction: column;
+}
+.scene-copy > .mono {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+}
+.scene-copy h2 {
+  font-size: clamp(7rem, 14.5vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  margin-top: auto;
+  margin-bottom: 45px;
+}
+.scene-copy h2 em {
+  padding-left: 10%;
+}
+.scene-copy .scene-footer {
+  font-size: 0.625rem;
+}
+.new-york-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 100px;
+}
+.square-portrait {
+  grid-column: 1 / 6;
+  padding-top: 50px;
+}
+.square-portrait .photo-button {
+  height: 710px;
+}
+.square-portrait img {
+  object-position: 51% center;
+}
+.new-york-side {
+  grid-column: 7 / -1;
+}
+.new-york-side > .journal-entry {
+  max-width: 490px;
+}
+.new-york-side h3 {
+  font-size: 3.8rem;
+}
+.new-york-detail {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 27px;
+  align-items: center;
+  margin-top: 45px;
+}
+.new-york-detail > .journal-signoff {
+  font-size: 1.6rem;
+  padding-bottom: 38px;
+}
+.street-detail .photo-button {
+  height: 275px;
+}
+.street-detail figcaption {
+  font-size: 0.5625rem !important;
+}
+.editorial-pause {
+  background: var(--new-york);
+  color: var(--paper);
+  padding-block: 80px;
+  margin-top: 105px;
+}
+.editorial-pause > .shell {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 70px;
+}
+.editorial-pause .mono {
+  font-size: 0.6875rem;
+  padding-top: 15px;
+  opacity: 0.7;
+}
+.editorial-pause h2 {
+  font-size: clamp(3.7rem, 6.3vw, 6.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.editorial-pause h2 em {
+  color: #c6cdd2;
+}
+.editorial-pause p {
+  grid-column: 2;
+  margin-top: 30px;
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+/* 8. Abu Dhabi: wide horizons, terracotta details, and an unwritten chapter. */
+.chapter-abu-dhabi {
+  padding-top: 105px;
+}
+.chapter-abu-dhabi .chapter-title-row h2 {
+  font-size: clamp(4.7rem, 10.4vw, 10.2rem);
+}
+.desert-panorama {
+  width: 100%;
+}
+.desert-panorama .photo-button {
+  height: 590px;
+}
+.desert-panorama img {
+  object-position: center 62%;
+}
+.desert-panorama > figcaption {
+  margin-top: 15px;
+}
+.abu-dhabi-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 100px;
+}
+.future-entry {
+  grid-column: 1 / 6;
+  padding-top: 40px;
+}
+.future-entry h3 {
+  font-size: clamp(3rem, 4.2vw, 4.3rem);
+}
+.future-entry .journal-signoff {
+  margin-top: 38px;
+  font-size: 1.9rem;
+}
+.future-status {
+  display: block;
+  font-size: 0.625rem;
+  border-top: 1px solid #caa38f;
+  margin-top: 35px;
+  padding-top: 18px;
+}
+.mosque-portrait {
+  grid-column: 7 / -1;
+}
+.mosque-portrait .photo-button {
+  height: 690px;
+}
+.mosque-portrait img {
+  object-position: 40% center;
+}
+
+/* 9. Closing pages and footnotes. */
+.closing {
+  padding-block: 135px 95px;
+  margin-top: 105px;
+  border-top: 1px solid var(--line);
+}
+.closing > .mono {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+.closing h2 {
+  font-size: clamp(4rem, 8.5vw, 8rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin-top: 32px;
+}
+.closing h2 em {
+  padding-left: 10%;
+}
+.closing-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-top: 47px;
+}
+.closing-bottom p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.site-footer {
+  padding-top: 35px;
+  padding-bottom: 27px;
+  border-top: 1px solid var(--ink);
+}
+.footer-top,
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.footer-brand {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.credits-button {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.6875rem;
+}
+.credits-button:hover {
+  border-color: var(--ink);
+}
+.footer-bottom {
+  align-items: flex-start;
+  color: var(--muted);
+  margin-top: 30px;
+  font-size: 0.625rem;
+}
+.photo-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 17px;
+  max-width: 680px;
+}
+
+/* 10. Native photo and credits dialogs. */
+dialog {
+  color: var(--ink);
+  border: 0;
+  padding: 25px;
+  background: var(--paper);
+  width: calc(100% - 36px);
+  max-height: 90dvh;
+  box-shadow: 0 25px 100px #00000066;
+}
+dialog::backdrop {
+  background: #121519ed;
+}
+.dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+.dialog-top h2 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.close-dialog {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 7px 0;
+}
+.close-dialog > span {
+  font-family: var(--sans);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.photo-dialog {
+  max-width: 1100px;
+}
+.photo-dialog > img {
+  width: 100%;
+  height: min(63dvh, 680px);
+  object-fit: contain;
+  background: #161819;
+}
+.lightbox-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+.lightbox-bottom > p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.lightbox-controls button {
+  padding: 7px 0;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+.lightbox-controls > span {
+  color: var(--muted);
+}
+.photo-dialog > .editorial-link {
+  font-size: 0.8125rem;
+  margin-top: 9px;
+}
+.credits-dialog {
+  max-width: 620px;
+  padding: 30px;
+}
+.credits-dialog > p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.credits-dialog ul {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+.credits-dialog li {
+  border-top: 1px solid var(--line);
+  padding-block: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.credits-dialog li strong {
+  font-weight: 500;
+  font-size: 1rem;
+}
+.credits-dialog li a {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.credits-dialog .credits-footnote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+/* Gentle scroll entrances; content remains readable without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 11. Tablet layout: keep the editorial grid, with tighter gutters. */
+@media (max-width: 1100px) {
+  .shell {
+    width: calc(100% - 80px);
+  }
+  .header-inner {
+    padding-inline: 35px;
+  }
+  .city-navigation {
+    gap: 24px;
+  }
+  .cover {
+    min-height: 650px;
+  }
+  .cover h1 {
+    font-size: 13vw;
+  }
+  .cover-city {
+    left: 30px;
+    right: 15px;
+  }
+  .cover-city .mono {
+    font-size: 0.5625rem;
+    letter-spacing: 0;
+  }
+  .contents {
+    gap: 25px;
+  }
+  .contents-city > span {
+    font-size: 1.7rem;
+  }
+  .opening-note {
+    padding-block: 90px;
+  }
+  .opening-copy {
+    grid-column: 4 / -1;
+  }
+  .opening-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .shanghai-portrait .photo-button {
+    height: 650px;
+  }
+  .shanghai-side {
+    grid-column: 8 / -1;
+    gap: 35px;
+  }
+  .journal-entry h3 {
+    font-size: 2.6rem;
+  }
+  .shanghai-skyline .photo-button {
+    height: 235px;
+  }
+  .new-york-scene {
+    height: 680px;
+  }
+  .new-york-side h3 {
+    font-size: 3.3rem;
+  }
+  .square-portrait .photo-button {
+    height: 730px;
+  }
+  .new-york-detail {
+    gap: 20px;
+  }
+  .new-york-detail > .journal-signoff {
+    font-size: 1.4rem;
+  }
+  .street-detail .photo-button {
+    height: 240px;
+  }
+  .editorial-pause > .shell {
+    grid-template-columns: 1fr 3fr;
+    column-gap: 45px;
+  }
+  .desert-panorama .photo-button {
+    height: 500px;
+  }
+  .mosque-portrait .photo-button {
+    height: 710px;
+  }
+  .future-entry h3 {
+    font-size: 3.3rem;
+  }
+  .future-entry .journal-signoff {
+    font-size: 1.65rem;
+  }
+}
+@media (max-width: 850px) {
+  :root {
+    --header-height: 78px;
+  }
+  .shell {
+    width: calc(100% - 56px);
+  }
+  .header-inner {
+    padding-inline: 28px;
+  }
+  .brand {
+    font-size: 1.5rem;
+  }
+  .city-navigation {
+    gap: 19px;
+  }
+  .city-navigation a {
+    font-size: 0.8125rem;
+  }
+  .cover h1 {
+    font-size: 14.5vw;
+  }
+  .cover-kicker {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    max-width: 410px;
+    margin-inline: auto;
+  }
+  .cover-intro {
+    margin-top: 28px;
+  }
+  .cover-city {
+    left: 22px;
+    bottom: 68px;
+  }
+  .cover-city .mono {
+    max-width: 140px;
+    font-size: 0.5625rem;
+  }
+  .cover-note {
+    display: none;
+  }
+  .contents {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+  }
+  .contents-label {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .contents-label br {
+    display: none;
+  }
+  .contents-label > span {
+    margin-top: 0;
+  }
+  .contents-city > small {
+    font-size: 0.5625rem;
+  }
+  .opening-note {
+    padding-block: 75px;
+    gap: 18px;
+  }
+  .section-label {
+    grid-column: 1 / 4;
+    font-size: 0.6875rem;
+  }
+  .opening-copy h2 {
+    font-size: 3.05rem;
+  }
+  .chapter-title-row {
+    padding-bottom: 35px;
+  }
+  .chapter-title-row h2 {
+    font-size: 12vw;
+  }
+  .chapter-deck {
+    font-size: 1.35rem;
+  }
+  .shanghai-spread {
+    gap: 30px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .shanghai-portrait {
+    grid-column: 1;
+  }
+  .shanghai-portrait .photo-button {
+    height: 600px;
+  }
+  .shanghai-side {
+    grid-column: 2;
+    padding-top: 0;
+  }
+  .entry-label {
+    font-size: 0.625rem;
+  }
+  .journal-entry h3 {
+    font-size: 2.35rem;
+  }
+  .shanghai-skyline .photo-button {
+    height: 220px;
+  }
+  figcaption {
+    font-size: 0.5625rem !important;
+    gap: 10px;
+  }
+  .in-transit {
+    gap: 25px;
+    padding-block: 75px;
+    grid-template-columns: 1fr 2fr;
+  }
+  .transit-line {
+    display: none;
+  }
+  .new-york-spread {
+    gap: 30px;
+    padding-top: 70px;
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .square-portrait {
+    grid-column: 1;
+    padding-top: 40px;
+  }
+  .square-portrait .photo-button {
+    height: 750px;
+  }
+  .new-york-side {
+    grid-column: 2;
+  }
+  .new-york-side h3 {
+    font-size: 2.8rem;
+  }
+  .new-york-detail {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+    gap: 20px;
+  }
+  .new-york-detail > .journal-signoff {
+    padding-bottom: 0;
+  }
+  .street-detail {
+    width: 70%;
+    margin-left: auto;
+  }
+  .street-detail .photo-button {
+    height: 220px;
+  }
+  .editorial-pause {
+    padding-block: 65px;
+    margin-top: 80px;
+  }
+  .editorial-pause > .shell {
+    grid-template-columns: 1fr;
+  }
+  .editorial-pause .mono {
+    margin-bottom: 30px;
+    padding-top: 0;
+  }
+  .editorial-pause h2 {
+    font-size: 4.5rem;
+  }
+  .editorial-pause p {
+    grid-column: 1;
+  }
+  .chapter-abu-dhabi {
+    padding-top: 75px;
+  }
+  .chapter-abu-dhabi .chapter-title-row h2 {
+    font-size: 11.5vw;
+  }
+  .desert-panorama .photo-button {
+    height: 400px;
+  }
+  .abu-dhabi-spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding-top: 65px;
+  }
+  .future-entry {
+    grid-column: 1;
+    padding-top: 15px;
+  }
+  .future-entry h3 {
+    font-size: 2.8rem;
+  }
+  .mosque-portrait {
+    grid-column: 2;
+  }
+  .mosque-portrait .photo-button {
+    height: 750px;
+  }
+  .closing {
+    margin-top: 80px;
+    padding-block: 85px 70px;
+  }
+  .closing h2 {
+    font-size: 9.5vw;
+  }
+  .footer-brand {
+    font-size: 1.3rem;
+  }
+}
+
+/* 12. Phone layout: editorial spreads become a readable, single-column journal. */
+@media (max-width: 620px) {
+  :root {
+    --header-height: 73px;
+  }
+  .shell {
+    width: calc(100% - 40px);
+  }
+  .header-inner {
+    padding-inline: 20px;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 1.375rem;
+    letter-spacing: -0.045em;
+  }
+  .city-navigation {
+    gap: 14px;
+  }
+  .city-navigation a {
+    font-size: 0.875rem;
+  }
+  .cover {
+    height: 100svh;
+    min-height: 600px;
+  }
+  .cover-shanghai > img {
+    object-position: 43% center;
+  }
+  .cover-new-york > img {
+    object-position: 51% center;
+  }
+  .cover-abu-dhabi > img {
+    object-position: 43% center;
+  }
+  .cover-panel::after {
+    background: linear-gradient(
+      180deg,
+      #100d14ad,
+      #15101566 35%,
+      #1510155c 60%,
+      #100c15b8
+    );
+  }
+  .cover-editorial {
+    left: 13px;
+    right: 13px;
+    top: 45%;
+  }
+  .cover-kicker {
+    max-width: 260px;
+    font-size: 0.5625rem;
+    line-height: 1.8;
+    letter-spacing: 0.09em;
+    margin-bottom: 25px;
+  }
+  .cover h1 {
+    font-size: clamp(3.3rem, 16vw, 6.3rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .cover h1 > em {
+    margin-top: 5px;
+  }
+  .cover-intro {
+    font-size: 0.875rem;
+    margin-top: 29px;
+    line-height: 1.75;
+  }
+  .cover-city {
+    left: 12px;
+    right: 8px;
+    bottom: 85px;
+  }
+  .cover-city-name {
+    font-size: clamp(1rem, 13cqw, 1.9rem);
+    letter-spacing: -0.045em;
+  }
+  .cover-city-heading {
+    gap: 5px;
+  }
+  .cover-coordinates {
+    display: block;
+    margin-top: 7px;
+  }
+  .cover-coordinates > span {
+    display: block;
+  }
+  .cover-city .mono {
+    font-size: 0.625rem;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+  .cover-scroll {
+    font-size: 0.5625rem;
+    bottom: 24px;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .scroll-line {
+    height: 21px;
+  }
+  .contents {
+    padding-block: 25px 28px;
+    gap: 20px 12px;
+  }
+  .contents-label {
+    font-size: 0.625rem;
+    gap: 10px;
+  }
+  .contents-city > span {
+    font-size: 1.35rem;
+  }
+  .contents-city > small {
+    font-size: 0.5rem;
+    margin-top: 8px;
+    line-height: 1.8;
+  }
+  .opening-note {
+    display: block;
+    padding-block: 62px 67px;
+  }
+  .section-label {
+    font-size: 0.625rem;
+    padding-top: 0;
+    margin-bottom: 28px;
+  }
+  .section-label br {
+    display: none;
+  }
+  .opening-copy h2 {
+    font-size: clamp(2.3rem, 9.4vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .opening-body {
+    display: block;
+    margin-top: 26px;
+  }
+  .opening-body p + p {
+    margin-top: 18px;
+  }
+  .journal-line {
+    margin-top: 25px;
+    font-size: 1.65rem;
+  }
+  .chapter-heading {
+    padding-top: 20px;
+  }
+  .chapter-eyebrow {
+    font-size: 0.5625rem;
+    gap: 12px;
+    letter-spacing: 0.02em;
+  }
+  .chapter-title-row {
+    gap: 12px;
+    padding-block: 24px 29px;
+    align-items: center;
+  }
+  .chapter-title-row h2 {
+    font-size: 17.8vw;
+    line-height: 1.1;
+  }
+  .chapter-deck {
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .shanghai-spread {
+    display: block;
+  }
+  .shanghai-portrait .photo-button {
+    height: 520px;
+  }
+  .shanghai-side {
+    padding-top: 43px;
+    gap: 36px;
+  }
+  .entry-label {
+    font-size: 0.625rem;
+    margin-bottom: 21px;
+  }
+  .journal-entry h3 {
+    font-size: 2.75rem;
+    margin-bottom: 25px;
+    line-height: 1.08;
+  }
+  .journal-entry > p:not(.entry-label):not(.journal-signoff) {
+    line-height: 1.85;
+  }
+  .journal-signoff {
+    font-size: 1.7rem;
+  }
+  .shanghai-skyline {
+    width: 86%;
+    margin-left: auto;
+  }
+  .shanghai-skyline .photo-button {
+    height: 240px;
+  }
+  figcaption {
+    font-size: 0.5625rem !important;
+  }
+  .photo-open {
+    font-size: 0.5625rem;
+    bottom: 12px;
+    right: 12px;
+    gap: 12px;
+  }
+  .chapter-end {
+    margin-top: 35px;
+    padding-bottom: 23px;
+    gap: 13px;
+  }
+  .chapter-end > .mono {
+    font-size: 0.5625rem;
+    max-width: 145px;
+  }
+  .editorial-link {
+    font-size: 0.875rem;
+  }
+  .in-transit {
+    display: block;
+    padding-block: 63px;
+  }
+  .in-transit > .mono {
+    font-size: 0.625rem;
+    display: block;
+    margin-bottom: 25px;
+  }
+  .in-transit p {
+    font-size: 2.7rem;
+  }
+  .new-york-scene {
+    height: 620px;
+  }
+  .scene-image {
+    object-position: 54% center;
+  }
+  .scene-copy {
+    top: 27px;
+    bottom: 29px;
+  }
+  .scene-copy > .mono {
+    font-size: 0.5625rem;
+    letter-spacing: 0.03em;
+    max-width: 225px;
+    line-height: 1.8;
+  }
+  .scene-copy h2 {
+    font-size: 8.1rem;
+    line-height: 0.87;
+    margin-bottom: 32px;
+  }
+  .scene-copy h2 em {
+    padding-left: 12%;
+  }
+  .scene-copy .scene-footer {
+    font-size: 0.5625rem;
+    max-width: none;
+  }
+  .new-york-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 55px;
+  }
+  .square-portrait {
+    width: 82%;
+    padding-top: 0;
+  }
+  .square-portrait .photo-button {
+    height: 430px;
+  }
+  .new-york-side > .journal-entry {
+    max-width: none;
+  }
+  .new-york-side h3 {
+    font-size: 3.1rem;
+  }
+  .new-york-detail {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 25px;
+    margin-top: 35px;
+  }
+  .new-york-detail > .journal-signoff {
+    font-size: 1.5rem;
+  }
+  .street-detail {
+    width: 100%;
+  }
+  .street-detail .photo-button {
+    height: 270px;
+  }
+  .street-detail figcaption {
+    font-size: 0.5rem !important;
+    line-height: 1.8;
+  }
+  .editorial-pause {
+    padding-block: 54px 57px;
+    margin-top: 65px;
+  }
+  .editorial-pause .mono {
+    font-size: 0.625rem;
+    margin-bottom: 30px;
+  }
+  .editorial-pause h2 {
+    font-size: clamp(2.75rem, 11.6vw, 4.2rem);
+    line-height: 1.08;
+  }
+  .editorial-pause p {
+    margin-top: 27px;
+  }
+  .chapter-abu-dhabi {
+    padding-top: 63px;
+  }
+  .chapter-abu-dhabi .chapter-title-row h2 {
+    font-size: 15vw;
+  }
+  .chapter-abu-dhabi .chapter-deck {
+    font-size: 0.9375rem;
+  }
+  .desert-panorama .photo-button {
+    height: 330px;
+  }
+  .desert-panorama img {
+    object-position: 53% center;
+  }
+  .desert-panorama figcaption {
+    font-size: 0.5rem !important;
+    gap: 20px;
+  }
+  .desert-panorama figcaption > span:last-child {
+    text-align: right;
+    max-width: 170px;
+  }
+  .abu-dhabi-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 48px;
+  }
+  .future-entry {
+    padding-top: 0;
+  }
+  .future-entry h3 {
+    font-size: 3rem;
+  }
+  .future-entry .journal-signoff {
+    font-size: 1.8rem;
+    margin-top: 30px;
+  }
+  .future-status {
+    font-size: 0.625rem;
+    margin-top: 28px;
+  }
+  .mosque-portrait {
+    width: 86%;
+    margin-left: auto;
+  }
+  .mosque-portrait .photo-button {
+    height: 460px;
+  }
+  .closing {
+    margin-top: 65px;
+    padding-block: 59px 53px;
+  }
+  .closing > .mono {
+    font-size: 0.625rem;
+    max-width: 300px;
+  }
+  .closing h2 {
+    font-size: 14.4vw;
+    margin-top: 27px;
+  }
+  .closing h2 em {
+    padding-left: 4%;
+  }
+  .closing-bottom {
+    display: block;
+    margin-top: 30px;
+  }
+  .closing-bottom .editorial-link {
+    margin-top: 25px;
+  }
+  .site-footer {
+    padding-top: 26px;
+    padding-bottom: 25px;
+  }
+  .footer-top {
+    gap: 17px;
+    align-items: flex-start;
+  }
+  .footer-brand {
+    font-size: 1.35rem;
+    max-width: 150px;
+  }
+  .footer-brand em {
+    display: block;
+  }
+  .credits-button {
+    font-size: 0.5625rem;
+    line-height: 1.8;
+    padding-top: 4px;
+  }
+  .footer-bottom {
+    display: block;
+    font-size: 0.5625rem;
+    margin-top: 23px;
+  }
+  .footer-bottom > p + p {
+    margin-top: 15px;
+  }
+  .photo-note {
+    margin-top: 17px;
+    font-size: 0.75rem;
+  }
+  dialog {
+    width: calc(100% - 24px);
+    padding: 16px;
+    max-height: 92dvh;
+  }
+  .dialog-top {
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+  .dialog-top h2 {
+    font-size: 1.65rem;
+  }
+  .close-dialog {
+    font-size: 0.6875rem;
+    gap: 9px;
+  }
+  .photo-dialog > img {
+    height: 50dvh;
+  }
+  .lightbox-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+  .lightbox-bottom > p {
+    font-size: 0.75rem;
+  }
+  .lightbox-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .photo-dialog > .editorial-link {
+    margin-top: 15px;
+  }
+  .credits-dialog {
+    padding: 21px;
+  }
+  .credits-dialog .dialog-top h2 {
+    font-size: 1.75rem;
+  }
+}
+@media (max-width: 360px) {
+  .cover-city {
+    left: 8px;
+    right: 6px;
+  }
+  .chapter-title-row {
+    flex-wrap: wrap;
+  }
+  .chapter-title-row h2 {
+    font-size: 20vw;
+  }
+  .chapter-deck {
+    width: 100%;
+    font-size: 1.2rem;
+  }
+  .chapter-deck br {
+    display: none;
+  }
+  .new-york-detail {
+    gap: 18px;
+  }
+}
+@media (max-height: 650px) and (min-width: 621px) {
+  .cover {
+    min-height: 100svh;
+  }
+  .cover h1 {
+    font-size: min(12vw, 8.5rem);
+  }
+  .cover-editorial {
+    top: 48%;
+  }
+  .cover-kicker {
+    margin-bottom: 18px;
+  }
+  .cover-intro {
+    margin-top: 20px;
+  }
+  .cover-city {
+    bottom: 40px;
+  }
+  .cover-city-name {
+    font-size: 1.9rem;
+  }
+  .cover-scroll,
+  .cover-note {
+    display: none;
+  }
+}
+/* Metadata stays at a readable 12px, including on the narrowest screens. */
+.mono,
+figcaption.mono,
+.street-detail figcaption,
+.desert-panorama figcaption,
+.cover-city .mono,
+.contents-city > small,
+.chapter-end > .mono,
+.scene-copy > .mono,
+.scene-copy .scene-footer,
+.footer-bottom,
+.credits-button,
+.photo-open,
+.entry-label,
+.cover-kicker,
+.cover-scroll,
+.cover-note,
+.future-status {
+  font-size: 0.75rem !important;
+}
+.cover-intro {
+  font-size: 1rem;
+}
+@media (max-width: 620px) {
+  .cover-kicker {
+    max-width: 300px;
+    letter-spacing: 0.02em;
+  }
+  .chapter-title-row {
+    display: block;
+  }
+  .chapter-title-row h2 {
+    font-size: 21vw;
+  }
+  .chapter-deck {
+    margin-top: 10px;
+    font-size: 1.25rem;
+  }
+  .chapter-deck br {
+    display: none;
+  }
+  .chapter-abu-dhabi .chapter-title-row h2 {
+    font-size: 19vw;
+  }
+  .cover-coordinates {
+    font-size: 0.625rem !important;
+  }
+  .cover-chapter-number {
+    font-size: 0.625rem !important;
+  }
+  .cover-scroll {
+    font-size: 0.625rem !important;
+  }
+  .contents-city > small {
+    font-size: 0.625rem !important;
+  }
+  .chapter-eyebrow {
+    font-size: 0.625rem !important;
+  }
+  .photo-open {
+    font-size: 0.6875rem !important;
+  }
+  .footer-bottom,
+  .credits-button {
+    font-size: 0.625rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .photo-button:hover img {
+    transform: none;
+  }
+}
+
+/* A route between the opening note and the city chapters. */
+.travel-route {
+  padding-bottom: 90px;
+}
+.travel-route > .mono {
+  color: var(--muted);
+}
+.route-art {
+  margin-top: 20px;
+}
+.route-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#travel-path {
+  stroke: #a69a8c;
+  stroke-width: 1.3;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.route-svg circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+#route-plane {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.route-stops {
+  list-style: none;
+  padding: 0 4%;
+  margin: 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.route-stops li {
+  display: flex;
+  flex-direction: column;
+}
+.route-stops li:nth-child(2) {
+  text-align: center;
+}
+.route-stops li:last-child {
+  text-align: right;
+}
+.route-stops span {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+.route-stops small {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .travel-route {
+    padding-bottom: 65px;
+  }
+  .route-art {
+    margin-top: 30px;
+  }
+  .route-stops {
+    padding: 0;
+    gap: 10px;
+  }
+  .route-stops span {
+    font-size: 1.4rem;
+  }
+  .route-stops small {
+    font-size: 0.625rem !important;
+  }
+}
+
+/* Shanghai's lower spread: a landscape and a smaller portrait, deliberately offset. */
+.shanghai-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 30px;
+  margin-top: 65px;
+  align-items: start;
+}
+.shanghai-gallery .shanghai-skyline {
+  grid-column: 2 / 9;
+  grid-row: 1;
+  width: 100%;
+  margin: 0;
+}
+.shanghai-gallery .shanghai-skyline .photo-button {
+  height: 330px;
+}
+.shanghai-daylight {
+  grid-column: 10 / -1;
+  grid-row: 1 / 3;
+  margin-top: 95px;
+}
+.shanghai-daylight .photo-button {
+  height: 380px;
+}
+.shanghai-daylight img {
+  object-position: center;
+}
+.shanghai-daylight figcaption {
+  flex-wrap: wrap;
+  gap: 2px 15px;
+}
+.shanghai-gallery-note {
+  grid-column: 3 / 8;
+  grid-row: 2;
+  padding-top: 5px;
+  color: var(--shanghai);
+}
+.shanghai-gallery-note > .mono {
+  color: var(--muted);
+}
+.shanghai-gallery-note p {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin-top: 18px;
+}
+@media (max-width: 1100px) {
+  .shanghai-gallery .shanghai-skyline {
+    grid-column: 1 / 9;
+  }
+  .shanghai-daylight {
+    grid-column: 10 / -1;
+  }
+  .shanghai-daylight .photo-button {
+    height: 325px;
+  }
+}
+@media (max-width: 850px) {
+  .shanghai-gallery .shanghai-skyline {
+    grid-column: 1 / 8;
+  }
+  .shanghai-gallery .shanghai-skyline .photo-button {
+    height: 255px;
+  }
+  .shanghai-daylight {
+    grid-column: 9 / -1;
+    margin-top: 65px;
+  }
+  .shanghai-gallery-note {
+    grid-column: 2 / 8;
+  }
+  .shanghai-gallery-note p {
+    font-size: 2.3rem;
+  }
+}
+@media (max-width: 620px) {
+  .shanghai-gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px 14px;
+    margin-top: 42px;
+  }
+  .shanghai-gallery .shanghai-skyline {
+    grid-column: 1 / 6;
+    grid-row: 1;
+  }
+  .shanghai-gallery .shanghai-skyline .photo-button {
+    height: 220px;
+  }
+  .shanghai-daylight {
+    grid-column: 3 / -1;
+    grid-row: 2;
+    margin-top: 10px;
+  }
+  .shanghai-daylight .photo-button {
+    height: 300px;
+  }
+  .shanghai-gallery-note {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 5px 0 0 20px;
+  }
+  .shanghai-gallery-note p {
+    font-size: 2.2rem;
+  }
+}
+
+/* My Shanghai: personal place entries, with deliberately varied photo proportions. */
+.my-shanghai {
+  margin-top: 95px;
+  padding-top: 35px;
+  border-top: 1px solid #bda5a6;
+}
+.my-shanghai-heading {
+  max-width: 660px;
+  color: var(--shanghai);
+}
+.my-shanghai-heading > .mono {
+  color: var(--muted);
+}
+.my-shanghai-heading h3 {
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 22px 0;
+}
+.my-shanghai-heading > p:last-child {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.place-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  column-gap: 80px;
+  row-gap: 70px;
+  align-items: start;
+  margin-top: 48px;
+}
+.place-entry {
+  min-width: 0;
+}
+.place-xintiandi {
+  margin-top: 85px;
+}
+.place-anfu-road {
+  width: 85%;
+}
+.place-yu-garden {
+  margin-top: 70px;
+}
+.place-the-bund .photo-button {
+  height: 340px;
+}
+.place-xintiandi .photo-button {
+  height: 420px;
+}
+.place-anfu-road .photo-button img {
+  object-position: 65% center;
+}
+.place-anfu-road .photo-button {
+  height: 370px;
+}
+.place-yu-garden .photo-button {
+  height: 290px;
+}
+.place-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+  margin-top: 22px;
+  color: var(--shanghai);
+}
+.place-heading h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.place-heading > span {
+  color: var(--muted);
+}
+.place-description {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 16px;
+  max-width: 470px;
+}
+.place-note-label {
+  display: block;
+  color: var(--shanghai);
+  margin-top: 18px;
+  font-size: 0.75rem;
+}
+.lightbox-caption-block {
+  max-width: 650px;
+}
+#lightbox-caption {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+#lightbox-credit {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+/* New York: navy ink becomes the canvas, with monochrome and color in counterpoint. */
+.chapter-new-york {
+  background: var(--new-york);
+  color: var(--paper);
+  padding-bottom: 35px;
+}
+.chapter-new-york .journal-entry {
+  color: var(--paper);
+}
+.chapter-new-york .journal-entry > p:not(.entry-label):not(.journal-signoff) {
+  color: #cbd2d8;
+}
+.chapter-new-york .journal-signoff {
+  color: #e0e4e7;
+}
+.chapter-new-york .entry-label,
+.chapter-new-york figcaption,
+.chapter-new-york .chapter-end > span {
+  color: #b9c5cf;
+}
+.chapter-new-york .chapter-end {
+  border-color: #ffffff35;
+}
+.chapter-new-york .editorial-link {
+  color: var(--paper);
+}
+.chapter-new-york .square-portrait img {
+  filter: grayscale(1) contrast(1.08);
+}
+.chapter-new-york .new-york-side h3 {
+  font-size: clamp(3.7rem, 6vw, 5.4rem);
+  line-height: 0.98;
+}
+.ny-subtitle {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 850px) {
+  .place-grid {
+    column-gap: 35px;
+  }
+  .place-heading {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .place-the-bund .photo-button {
+    height: 280px;
+  }
+  .place-xintiandi .photo-button {
+    height: 350px;
+  }
+  .place-anfu-road .photo-button {
+    height: 300px;
+  }
+  .place-yu-garden .photo-button {
+    height: 240px;
+  }
+}
+@media (max-width: 620px) {
+  .my-shanghai {
+    margin-top: 65px;
+    padding-top: 28px;
+  }
+  .place-grid {
+    display: block;
+    margin-top: 35px;
+  }
+  .place-entry + .place-entry {
+    margin-top: 43px;
+  }
+  .place-entry {
+    width: 100%;
+  }
+  .place-xintiandi,
+  .place-yu-garden {
+    width: 88%;
+    margin-left: auto;
+  }
+  .place-heading h4 {
+    font-size: 2.15rem;
+  }
+  .place-the-bund .photo-button {
+    height: 240px;
+  }
+  .place-xintiandi .photo-button {
+    height: 350px;
+  }
+  .place-anfu-road .photo-button {
+    height: 290px;
+  }
+  .place-yu-garden .photo-button {
+    height: 230px;
+  }
+  .chapter-new-york .new-york-side h3 {
+    font-size: 3.8rem;
+  }
+}
+
+/* A minimal New York day selector with a stable photo and description frame. */
+.day-timeline {
+  margin-top: 100px;
+  padding-top: 35px;
+  border-top: 1px solid #ffffff35;
+}
+.day-heading > .mono {
+  color: #b9c5cf;
+}
+.day-heading h3 {
+  font-size: clamp(3.4rem, 6.5vw, 6.1rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin: 25px 0;
+}
+.day-heading > p:last-child {
+  color: #b9c5cf;
+  font-size: 1rem;
+}
+.day-layout {
+  display: grid;
+  grid-template-columns: 1fr 2.7fr;
+  gap: 70px;
+  align-items: start;
+  margin-top: 45px;
+}
+.day-times {
+  display: flex;
+  flex-direction: column;
+}
+.day-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  text-align: left;
+  padding: 21px 0 21px 20px;
+  border-left: 1px solid #ffffff35;
+  color: #aebdc9;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.day-step span {
+  font-size: 1rem;
+}
+.day-step[aria-pressed="true"] {
+  color: var(--paper);
+  border-left: 3px solid var(--paper);
+  padding-left: 18px;
+}
+.day-step:hover {
+  color: white;
+}
+.day-step:focus-visible {
+  outline-color: var(--paper);
+}
+.day-panel[hidden] {
+  display: none;
+}
+.day-photo {
+  height: 420px;
+}
+.day-caption {
+  height: 220px;
+  overflow: auto;
+  padding-top: 25px;
+}
+.day-caption > .mono {
+  color: #b9c5cf;
+}
+.day-caption h4 {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 12px 0 15px;
+}
+.day-caption > p:last-child {
+  color: #cbd2d8;
+  font-size: 1rem;
+  max-width: 630px;
+}
+/* Abu Dhabi gets its own quiet, warm paper and room around each photograph. */
+.chapter-abu-dhabi {
+  background: #eee5d9;
+  padding-block: 140px 115px;
+}
+.chapter-abu-dhabi .chapter-heading {
+  border-color: #bb9984;
+}
+.chapter-abu-dhabi .chapter-title-row {
+  padding-bottom: 70px;
+}
+.chapter-abu-dhabi .desert-panorama {
+  width: min(1280px, calc(100% - 128px));
+  margin-inline: auto;
+}
+.chapter-abu-dhabi .desert-panorama > figcaption {
+  width: 100%;
+}
+.chapter-abu-dhabi .desert-panorama .photo-button {
+  height: 520px;
+}
+.chapter-abu-dhabi .abu-dhabi-spread {
+  padding-top: 135px;
+  align-items: center;
+}
+.chapter-abu-dhabi .future-entry {
+  padding-top: 0;
+}
+.chapter-abu-dhabi .mosque-portrait .photo-button {
+  height: 620px;
+}
+.chapter-abu-dhabi .future-status {
+  color: #8c4e36;
+}
+@media (max-width: 850px) {
+  .day-layout {
+    gap: 30px;
+    grid-template-columns: 1fr 2fr;
+  }
+  .day-photo {
+    height: 370px;
+  }
+  .day-caption {
+    height: 260px;
+  }
+  .chapter-abu-dhabi {
+    padding-block: 100px;
+  }
+  .chapter-abu-dhabi .desert-panorama {
+    width: calc(100% - 56px);
+  }
+  .chapter-abu-dhabi .abu-dhabi-spread {
+    padding-top: 90px;
+  }
+}
+@media (max-width: 620px) {
+  .day-timeline {
+    margin-top: 65px;
+  }
+  .day-layout {
+    display: block;
+    margin-top: 30px;
+  }
+  .day-times {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 4px 0 20px;
+    margin-bottom: 15px;
+  }
+  .day-step {
+    flex: 0 0 112px;
+    border-left: 0;
+    border-bottom: 1px solid #ffffff35;
+    padding: 8px 0 14px;
+    gap: 5px;
+  }
+  .day-step[aria-pressed="true"] {
+    border-left: 0;
+    border-bottom: 3px solid var(--paper);
+    padding: 8px 0 12px;
+  }
+  .day-step span {
+    font-size: 0.875rem;
+  }
+  .day-photo {
+    height: 280px;
+  }
+  .day-caption {
+    height: 235px;
+    padding-top: 20px;
+  }
+  .day-caption h4 {
+    font-size: 2.2rem;
+  }
+  .chapter-abu-dhabi {
+    padding-block: 75px;
+  }
+  .chapter-abu-dhabi .chapter-title-row {
+    padding-bottom: 38px;
+  }
+  .chapter-abu-dhabi .desert-panorama {
+    width: calc(100% - 40px);
+  }
+  .chapter-abu-dhabi .desert-panorama .photo-button {
+    height: 290px;
+  }
+  .chapter-abu-dhabi .abu-dhabi-spread {
+    padding-top: 65px;
+  }
+  .chapter-abu-dhabi .mosque-portrait .photo-button {
+    height: 440px;
+  }
+}
+
+/* 16. The digital passport: quiet navigation icon and three imperfect ink stamps. */
+.passport-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  font-size: 0.875rem;
+  min-height: 44px;
+}
+.passport-button svg {
+  width: 23px;
+  height: 28px;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.city-navigation {
+  margin-left: auto;
+}
+.passport-dialog {
+  max-width: 880px;
+  padding: 35px;
+}
+.passport-explanation,
+.passport-storage-note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.passport-progress {
+  margin-block: 24px 12px;
+  color: var(--new-york);
+}
+.passport-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 30px 5px;
+}
+.passport-entry {
+  min-width: 0;
+  text-align: center;
+}
+.passport-stamp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 190px;
+  padding: 20px 9px;
+  border: 4px double currentColor;
+  outline: 1px dashed currentColor;
+  outline-offset: -10px;
+  border-radius: 48%;
+  opacity: 0.23;
+  position: relative;
+}
+.passport-stamp.is-collected {
+  opacity: 0.88;
+}
+.passport-stamp strong {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 12px 0;
+}
+.passport-stamp .mono {
+  font-size: 0.625rem !important;
+}
+.stamp-country {
+  border-top: 1px solid currentColor;
+  margin-top: 10px;
+  padding-top: 6px;
+}
+.stamp-shanghai {
+  color: var(--shanghai);
+  transform: rotate(-8deg);
+}
+.stamp-new-york {
+  color: var(--new-york);
+  transform: rotate(5deg);
+  border-radius: 5px;
+}
+.stamp-abu-dhabi {
+  color: var(--abu-dhabi);
+  transform: rotate(-4deg);
+}
+.stamp-status {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  margin-top: 25px;
+  color: var(--muted);
+}
+.passport-storage-note {
+  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+/* 17. A sealed envelope becomes an open letter, without moving the page. */
+.future-letter {
+  margin-top: 130px;
+  padding-top: 35px;
+  border-top: 1px solid #c8a892;
+  text-align: center;
+  color: var(--abu-dhabi);
+}
+.future-letter > .mono {
+  font-size: 0.75rem;
+}
+.future-letter h3 {
+  font-size: clamp(3rem, 5.5vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-top: 25px;
+}
+.letter-stage {
+  position: relative;
+  height: 600px;
+  max-width: 600px;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+.envelope-button {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 92%);
+  height: 275px;
+  padding: 0;
+  overflow: visible;
+}
+.envelope-back {
+  position: absolute;
+  inset: 0 0 45px;
+  background: #c7a48a;
+  box-shadow: 0 12px 35px #5f35251a;
+}
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 125px;
+  background: #ddc5b1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: center top;
+  transition: transform 0.65s 0.6s ease;
+  z-index: 4;
+}
+.envelope-pocket {
+  position: absolute;
+  inset: 0 0 45px;
+  background: #d5b79d;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+.envelope-seal {
+  position: absolute;
+  top: 97px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid #9d624c;
+  border-radius: 50%;
+  background: #a65e43;
+  color: #f4e9df;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  z-index: 5;
+  transition: opacity 0.3s;
+}
+.envelope-action {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.letter-paper {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  width: min(370px, 82%);
+  height: 340px;
+  background: #fbf6ee;
+  padding: 30px;
+  text-align: left;
+  color: #694635;
+  box-shadow: 0 4px 20px #5f35251a;
+  opacity: 0;
+  transform: translateX(-50%) translateY(80px) rotateX(55deg) scale(0.9);
+  transform-origin: center bottom;
+  transition:
+    transform 1s ease,
+    opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+  overflow-y: auto;
+}
+.letter-paper > .mono {
+  font-size: 0.625rem !important;
+}
+.letter-paper h4 {
+  margin: 20px 0 18px;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 400;
+}
+.letter-paper > p {
+  font-size: 1rem;
+}
+.letter-paper p + p:not(.letter-signature) {
+  color: var(--muted);
+  margin-top: 12px;
+}
+.letter-paper .letter-signature {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.35rem;
+  margin-top: 20px;
+}
+.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  transition-delay: 0s;
+  z-index: 1;
+}
+.is-open .envelope-seal {
+  opacity: 0;
+}
+.is-open .letter-paper {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-150px) rotateX(0) scale(1);
+  transition-delay: 0.35s;
+  pointer-events: auto;
+  z-index: 5;
+}
+/* 18. Clickable postcards: photograph on the front, reflection on the back. */
+.city-postcard {
+  margin-top: 95px;
+  padding-bottom: 10px;
+}
+.postcard-intro {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--city-color);
+}
+.chapter-new-york .postcard-intro {
+  color: #d0dae1;
+}
+.flip-postcard {
+  display: block;
+  width: min(760px, 100%);
+  height: 420px;
+  margin-inline: auto;
+  padding: 0;
+  perspective: 1400px;
+  text-align: left;
+}
+.postcard-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-flipped .postcard-inner {
+  transform: rotateY(180deg);
+}
+.postcard-front,
+.postcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.postcard-front img {
+  height: 100%;
+  width: 100%;
+}
+.postcard-front::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, #141413a8);
+}
+.postcard-front-name {
+  position: absolute;
+  bottom: 35px;
+  left: 35px;
+  z-index: 1;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+.postcard-prompt {
+  position: absolute;
+  right: 25px;
+  bottom: 20px;
+  z-index: 1;
+  color: white;
+  font-size: 0.625rem !important;
+}
+.postcard-back {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 35px;
+  background: #f3eadb;
+  color: var(--city-color);
+  padding: 35px;
+  transform: rotateY(180deg);
+}
+.postcard-writing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.postcard-writing > .mono {
+  font-size: 0.625rem !important;
+}
+.postcard-reflection {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin-block: 22px;
+}
+.postcard-signature {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.5rem;
+}
+.postcard-address {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  border-left: 1px solid #bda88c;
+  padding-left: 25px;
+  padding-top: 5px;
+}
+.postcard-address > span:not(.postcard-postage) {
+  border-bottom: 1px solid #c9b79e;
+  height: 15px;
+}
+.postcard-postage {
+  border: 3px double currentColor;
+  padding: 15px 5px;
+  width: 70px;
+  margin-left: auto;
+  text-align: center;
+  font-family: var(--mono);
+  transform: rotate(7deg);
+}
+/* 19. The final words, deliberately simple. */
+.closing-reflection {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  line-height: 1.4;
+  margin-top: 35px;
+  max-width: 850px;
+}
+.closing-author {
+  color: var(--muted);
+}
+.cover-tap-hint {
+  display: none;
+}
+.cover[data-expanded="shanghai"] .cover-panels {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.6fr) minmax(0, 0.6fr);
+}
+.cover[data-expanded="new-york"] .cover-panels {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.8fr) minmax(0, 0.6fr);
+}
+.cover[data-expanded="abu-dhabi"] .cover-panels {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.6fr) minmax(0, 1.8fr);
+}
+@media (max-width: 850px) {
+  .passport-label {
+    display: none;
+  }
+  .header-inner {
+    gap: 20px;
+  }
+  .postcard-back {
+    gap: 22px;
+    padding: 30px;
+  }
+  .postcard-reflection {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 620px) {
+  .header-inner {
+    gap: 10px;
+    padding-inline: 18px;
+  }
+  .city-navigation {
+    gap: 10px;
+  }
+  .city-navigation a {
+    font-size: 0.8125rem;
+  }
+  .passport-button {
+    padding: 10px 0 10px 3px;
+    flex-shrink: 0;
+  }
+  .passport-button svg {
+    width: 20px;
+    height: 25px;
+  }
+  .cover .cover-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    transition: grid-template-rows 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .cover[data-expanded="shanghai"] .cover-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.8fr) minmax(0, 0.6fr) minmax(0, 0.6fr);
+  }
+  .cover[data-expanded="new-york"] .cover-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.6fr) minmax(0, 1.8fr) minmax(0, 0.6fr);
+  }
+  .cover[data-expanded="abu-dhabi"] .cover-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.6fr) minmax(0, 0.6fr) minmax(0, 1.8fr);
+  }
+  .cover {
+    min-height: 600px;
+  }
+  .cover-panel + .cover-panel {
+    border-left: 0;
+    border-top: 1px solid #ffffff40;
+  }
+  .cover-panel > img {
+    object-position: center 48%;
+  }
+  .cover-editorial {
+    top: 50%;
+  }
+  .cover h1 {
+    font-size: clamp(3.15rem, 14vw, 5.2rem);
+  }
+  .cover-kicker,
+  .cover-intro {
+    display: none;
+  }
+  .cover-city {
+    top: 15px;
+    bottom: auto;
+    left: 20px;
+    right: 15px;
+  }
+  .site-header.over-cover {
+    background: var(--ink);
+  }
+  .cover-shanghai .cover-city {
+    top: calc(var(--header-height) + 18px);
+  }
+  .cover-city-name {
+    font-size: 1.6rem;
+  }
+  .cover-chapter-number {
+    font-size: 0.75rem !important;
+  }
+  .cover-coordinates {
+    display: flex;
+    margin-top: 3px;
+    gap: 0 9px;
+  }
+  .cover-coordinates > span {
+    display: inline;
+  }
+  .cover-tap-hint {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    bottom: 68px;
+    left: 15px;
+    right: 15px;
+    text-align: center;
+    color: var(--paper);
+    font-size: 0.625rem !important;
+    pointer-events: none;
+  }
+  .cover-scroll {
+    bottom: 14px;
+  }
+  .future-letter {
+    margin-top: 80px;
+    padding-top: 30px;
+  }
+  .letter-stage {
+    height: 590px;
+  }
+  .letter-paper {
+    padding: 24px;
+    height: 350px;
+  }
+  .envelope-button {
+    height: 245px;
+  }
+  .envelope-back,
+  .envelope-pocket {
+    bottom: 45px;
+  }
+  .envelope-flap {
+    height: 112px;
+  }
+  .envelope-seal {
+    top: 84px;
+  }
+  .city-postcard {
+    margin-top: 65px;
+  }
+  .flip-postcard {
+    height: 390px;
+  }
+  .postcard-front-name {
+    font-size: 2.8rem;
+    left: 24px;
+    bottom: 45px;
+  }
+  .postcard-back {
+    grid-template-columns: 1fr;
+    padding: 26px;
+  }
+  .postcard-address {
+    display: none;
+  }
+  .postcard-reflection {
+    font-size: 1.55rem;
+  }
+  .passport-dialog {
+    padding: 23px;
+  }
+  .passport-stamps {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .passport-stamp {
+    width: 210px;
+    margin-inline: auto;
+  }
+  .closing h2 {
+    font-size: 15vw;
+  }
+  .closing-reflection br {
+    display: none;
+  }
+  .closing-author {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 500px) and (min-width: 621px) {
+  :root {
+    --header-height: 60px;
+  }
+  .cover h1 {
+    font-size: min(9vw, 5rem);
+  }
+  .cover-kicker,
+  .cover-intro {
+    display: none;
+  }
+  .cover-city-name {
+    font-size: 1.4rem;
+  }
+  .cover-city {
+    bottom: 20px;
+  }
+  .cover-editorial {
+    top: 50%;
+  }
+}
+
+/* Comfortable touch targets and clear keyboard focus for every small control. */
+.city-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.close-dialog,
+.lightbox-controls button,
+.credits-button {
+  min-height: 44px;
+}
+.lightbox-controls button {
+  min-width: 48px;
+}
+.day-caption:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+/* Keep the envelope control above the moving paper so a quick second tap works. */
+.envelope-button {
+  z-index: 6;
+}
+.letter-stage {
+  height: 630px;
+}
+.is-open .letter-paper {
+  transform: translateX(-50%) translateY(-180px) rotateX(0) scale(1);
+}
+@media (max-width: 620px) {
+  .letter-stage {
+    height: 620px;
+  }
+}
+
+.is-open .envelope-flap {
+  opacity: 0;
+  transition:
+    transform 0.65s ease,
+    opacity 0.25s 0.5s ease;
+}
+.letter-close {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Darker terracotta for small text keeps the warm palette readable on paper. */
+.chapter-abu-dhabi .mono:not(.photo-open):not(.postcard-prompt),
+.site-header:not(.over-cover) [data-city="abu-dhabi"].active,
+.abu-dhabi-ink,
+.stamp-abu-dhabi {
+  color: #8c4e36;
+}
+.passport-stamp .mono {
+  font-size: 0.75rem !important;
+}
+
+/* Allow text zoom and narrow screens to retain the whole reflection. */
+.postcard-back {
+  overflow-y: auto;
+}
+.postcard-writing {
+  margin-block: auto;
+}
+.letter-paper:focus-visible {
+  outline: 2px solid var(--shanghai);
+}
+@media (max-width: 620px) {
+  .postcard-reflection {
+    font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+    margin-block: 15px;
+  }
+  .cover .cover-new-york .cover-coordinates {
+    display: none;
+  }
+  .cover h1 {
+    font-size: clamp(2.8rem, min(14vw, 7svh), 4.6rem);
+  }
+  .cover[data-expanded] .cover-editorial {
+    visibility: hidden;
+  }
+  .cover[data-expanded] .cover-coordinates {
+    display: none;
+  }
+  .cover[data-expanded] .cover-tap-hint {
+    bottom: 49px;
+  }
+  .cover[data-expanded] .cover-scroll {
+    display: none;
+  }
+}
